@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cc-identity-service
+  namespace: cc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cc-identity-service
+  template:
+    metadata:
+      labels:
+        app: cc-identity-service
+    spec:
+      containers:
+        - name: cc-identity-service
+          image: cc-identity-service
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: cc-identity-service-config
