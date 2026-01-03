@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: cc-identity-service
   namespace: cc
+  labels:
+    app: cc-identity-service
 spec:
   type: NodePort
   selector:
