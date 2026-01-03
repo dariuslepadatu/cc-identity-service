@@ -11,5 +11,5 @@ def create_app():
 
     from ops_id.id_api import ops_id
     app.register_blueprint(ops_id)
-    setup_tracing(app)
+    # setup_tracing(app)
     return app
