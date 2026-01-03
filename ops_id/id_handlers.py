@@ -174,7 +174,7 @@ def validate_handler(request):
         if response.status_code == 200:
             introspection_data = response.json()
             if introspection_data.get('active'):
-                return {'username': introspection_data['username'], 'sub': introspection_data['sub']}, 200
+                return {'username': introspection_data['username'], 'id': introspection_data['sub']}, 200
             else:
                 return {'error': 'Token is invalid or expired'}, 401
         else:
