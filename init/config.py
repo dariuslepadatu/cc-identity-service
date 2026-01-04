@@ -1,5 +1,7 @@
 import os
+# from dotenv import load_dotenv
 
+# load_dotenv()
 class Config:
     # Keycloak
     KEYCLOAK_URL = os.getenv('KEYCLOAK_URL')
