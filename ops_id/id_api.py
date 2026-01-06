@@ -52,3 +52,4 @@ def get_users():
     except Exception as e:
         logger.error(str(e))
         return {'error': 'Unknown server error'}, 500
+    
