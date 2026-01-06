@@ -4,7 +4,7 @@ metadata:
   name: cc-identity-service
   namespace: cc
   labels:
-    release: monitoring
+    release: cc-stack
 spec:
   selector:
     matchLabels:
