@@ -50,7 +50,8 @@ def token_required(f):
             if response.status_code == 200:
                 introspection_data = response.json()
                 if introspection_data.get('active'):
-                    request.user_id = response.json()['username']
+                    request.user_id = introspection_data.get('sub')
+                    request.username = introspection_data.get('username')
                     return f(*args, **kwargs)
                 else:
                     return jsonify({'error': 'Token is invalid or expired'}), 401
@@ -224,15 +225,17 @@ def get_users_handler():
     }
 
     try:
-        # Send request to get the list of users from Keycloak
         response = requests.get(app.config['USER_URL'], headers=headers)
-
-        # Check if the request was successful
         if response.status_code == 200:
             users = response.json()
-            usernames = [user['username'] for user in users]
-            return {'usernames': usernames}, 200
-        else:
-            return {'error': 'Failed to fetch users from Keycloak', 'details': response.json()}, response.status_code
+            result = [{
+                "id": u.get("id"),
+                "username": u.get("username"),
+                "email": u.get("email")
+            } for u in users if u.get("id") and u.get("username")]
+
+            return {'users': result}, 200
+
+        return {'error': 'Failed to fetch users from Keycloak', 'details': response.json()}, response.status_code
     except Exception as e:
         return {'error': f'Error: {str(e)}'}, 500

@@ -47,7 +47,7 @@ def refresh_token():
 @ops_id.route('/get_users', methods=['GET'])
 def get_users():
     try:
-        result, status_code = get_users_handler(lower_req(request))
+        result, status_code = get_users_handler()
         return jsonify(result), status_code
     except Exception as e:
         logger.error(str(e))
