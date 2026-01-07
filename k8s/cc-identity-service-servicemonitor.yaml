@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: cc-identity-service
+  namespace: cc
+  labels:
+    release: cc-stack
+spec:
+  selector:
+    matchLabels:
+      app: cc-identity-service
+  namespaceSelector:
+    matchNames:
+      - cc
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

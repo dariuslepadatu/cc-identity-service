@@ -3,6 +3,8 @@ kind: Deployment
 metadata:
   name: cc-identity-service
   namespace: cc
+  labels:
+    app: cc-identity-service
 spec:
   replicas: 1
   selector:
@@ -17,6 +19,32 @@ spec:
         - name: cc-identity-service
           image: cc-identity-service
           imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8200
+
           envFrom:
             - configMapRef:
                 name: cc-identity-service-config
+
+          readinessProbe:
+            httpGet:
+              path: /metrics
+              port: 8200
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /metrics
+              port: 8200
+            initialDelaySeconds: 15
+            periodSeconds: 20
+
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
