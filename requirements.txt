@@ -37,7 +37,6 @@ opentelemetry-semantic-conventions==0.50b0
 opentelemetry-util-http==0.50b0
 packaging==24.2
 pandas==2.2.3
-prometheus_client==0.23.1
 python-dateutil==2.9.0.post0
 pytz==2025.1
 requests==2.32.3
